@@ -1,6 +1,6 @@
 # AetherBase contracts
 
-The Starknet account contracts behind [AetherBase](https://github.com/alphadevelopmentorg/starknet-ui): an account that requires **two signatures on every transaction**, a classic ECDSA-STARK signature and a post-quantum **Falcon-512** signature.
+The Starknet account contracts behind [AetherBase](https://aetherbase.xyz): an account that requires **two signatures on every transaction**, a classic ECDSA-STARK signature and a post-quantum **Falcon-512** signature.
 
 An existing account (OpenZeppelin, Ready/Argent X, Braavos) can be upgraded in place: same address, same funds. After the upgrade, a transaction is valid only if both signatures check out on-chain.
 
@@ -63,6 +63,8 @@ cd rollback && snforge test     # integration and fuzz tests; needs Starknet Fou
 ```
 
 `snforge` needs a `universal-sierra-compiler` recent enough to compile Sierra 1.10.0.
+
+`rollback/tests/fixtures.cairo` holds pre-generated test data (keys and signatures). The script that regenerates it depends on the AetherBase wallet code, which is not public yet. It will be added once that code is.
 
 ## How the upgrade works
 
