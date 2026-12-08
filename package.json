@@ -1,0 +1,7 @@
+{
+  "name": "aetherbase-contracts-verify",
+  "private": true,
+  "type": "module",
+  "scripts": { "verify": "node scripts/verify-class-hashes.mjs ." },
+  "dependencies": { "starknet": "^10.8.0" }
+}
