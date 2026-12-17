@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["vault", "cpi-probe"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+publish = false
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+[workspace.metadata.cli]
+solana = "4.4.2"

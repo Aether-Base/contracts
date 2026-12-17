@@ -1,0 +1,12 @@
+{
+  "programId": "FUJPkFbRd9q3S95c6YW5aPNbad7N3a3QaMGF619Bs3tK",
+  "programData": "9VARpr9Kh6mrJP6ZAB3A4L2eaci4GcnxUdapuN2PTYjs",
+  "upgradeAuthority": "FELEZByJchYDpUbvedvoiVXYVtfgKtFS3u1FShpyxjAT",
+  "deployedSlot": 482426288,
+  "elfBytes": 169048,
+  "elfSha256": "2d0a71c1afd99b2f76428d794a39af918045c2b09fb58109fe23e83823bd446c",
+  "sourceRepo": "https://github.com/frennadev/PQ-Consumer-wallet",
+  "sourceCommit": "5989ffc0d7fa1ed4eb069daec596cc67bef394e8",
+  "verifiedBuild": null,
+  "proof": { "validSpendTx": null, "forgedFalconTx": null }
+}
