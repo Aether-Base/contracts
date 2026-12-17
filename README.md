@@ -2,8 +2,6 @@
 
 The on-chain programs behind [AetherBase](https://aetherbase.xyz), a post-quantum wallet for Solana and Starknet. On both chains an account needs **two signatures on every transaction**: a classic signature (Ed25519 on Solana, ECDSA-STARK on Starknet) and a post-quantum **Falcon-512** signature. Both are checked on-chain.
 
-> **Experimental and unaudited.** No security review has taken place. Keep amounts small.
-
 ## Solana vault program
 
 | | |
