@@ -11,7 +11,8 @@ The on-chain programs behind [AetherBase](https://aetherbase.xyz), a post-quantu
 | Upgrade authority | `FELEZByJchYDpUbvedvoiVXYVtfgKtFS3u1FShpyxjAT` |
 | Network | Solana mainnet |
 | Source | [`solana/vault`](solana/vault) |
-| Verified build | *(pending — filled in once the verified build is submitted)* |
+| Deployed binary | 169,048 bytes, sha256 `2d0a71c1afd99b2f76428d794a39af918045c2b09fb58109fe23e83823bd446c` |
+| Verified build | Not submitted yet |
 
 ### How the two-signature vault works
 
@@ -31,37 +32,23 @@ In [`solana/vault/src/lib.rs`](solana/vault/src/lib.rs):
 
 ### On-chain proof
 
-Both transactions use a throwaway test vault on mainnet.
+Not published yet. Two mainnet transactions on a throwaway vault will be linked here: a spend with both signatures valid, and the same kind of spend with an altered Falcon-512 signature, which the program should reject with `custom program error: 0x1`.
 
-| Case | Transaction | Result |
-| --- | --- | --- |
-| Valid Ed25519 + Falcon-512 signatures | *(pending)* | Success. The vault sent SOL. |
-| Valid Ed25519, altered Falcon-512 signature | *(pending)* | Failed on-chain with `custom program error: 0x1` (Falcon check failed). Balances unchanged. |
+### Check the deployed program yourself
 
-### Check the build yourself
-
-The deployed program is built from this repository with [Solana verified builds](https://solana.com/docs/programs/verified-builds).
-
-```sh
-cargo install solana-verify --locked    # needs Docker
-solana-verify verify-from-repo \
-  --url https://api.mainnet-beta.solana.com \
-  --program-id FUJPkFbRd9q3S95c6YW5aPNbad7N3a3QaMGF619Bs3tK \
-  --mount-path solana \
-  --library-name aether_vault \
-  --commit-hash <TAGGED_COMMIT> \
-  https://github.com/Aether-Base/contracts
-# answer "no" to the upload prompt if you only want to compare hashes
-```
-
-Or compare hashes directly:
+The source in [`solana/`](solana/) builds to the same bytes that are deployed on mainnet. To compare them, build with Agave 4.5.0 (platform-tools v1.57):
 
 ```sh
 cd solana
-solana-verify build --library-name aether_vault
-solana-verify get-executable-hash target/deploy/aether_vault.so
-solana-verify get-program-hash --url https://api.mainnet-beta.solana.com FUJPkFbRd9q3S95c6YW5aPNbad7N3a3QaMGF619Bs3tK
+cargo-build-sbf --manifest-path vault/Cargo.toml
+shasum -a 256 target/deploy/aether_vault.so
+
+solana program dump --url https://api.mainnet-beta.solana.com \
+  FUJPkFbRd9q3S95c6YW5aPNbad7N3a3QaMGF619Bs3tK onchain.so
+shasum -a 256 onchain.so
 ```
+
+Both hashes should be the sha256 in the table above. This is a local comparison. A [Solana verified build](https://solana.com/docs/programs/verified-builds) has not been submitted yet, so explorers do not show the program as verified.
 
 ### Build and test the Solana program
 
